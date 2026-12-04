@@ -1,5 +1,5 @@
 posts:
-  all: Toutes l’actualités
+  all: Toute l’actualité
   discover: Découvrir l’actualité
   latest: Dernières actualités
   latest_person: Dernières actualités de {{ .Person }}
