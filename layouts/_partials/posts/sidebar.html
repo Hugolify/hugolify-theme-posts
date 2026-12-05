@@ -1,11 +1,16 @@
-{{- if or (isset .Params "tags") (isset .Params "posts_expertises") }}
+{{- /* The sidebar holds the expertises and the tags of the post, when their
+       taxonomy module is installed: without it, a post keeping the field in
+       its front matter would get an empty sidebar. */ -}}
+{{- $posts_expertises := "posts/posts_expertises.html" }}
+{{- $hasExpertises := and (isset .Params "posts_expertises") (templates.Exists (printf "_partials/%s" $posts_expertises)) }}
+{{- $tags := "posts/tags.html" }}
+{{- $hasTags := and (isset .Params "tags") (templates.Exists (printf "_partials/%s" $tags)) }}
+{{- if or $hasExpertises $hasTags }}
 <div class="sidebar" {{- partial "func/SetAnim.html" (dict "element" "sidebar") }}>
-  {{- $posts_expertises := "posts/posts_expertises.html" }}
-  {{- if templates.Exists ( printf "_partials/%s" $posts_expertises ) }}
+  {{- if $hasExpertises }}
     {{ partial $posts_expertises . }}
   {{- end }}
-  {{- $tags := "posts/tags.html" }}
-  {{- if templates.Exists ( printf "_partials/%s" $tags ) }}
+  {{- if $hasTags }}
     {{ partial $tags . }}
   {{- end }}
 </div>

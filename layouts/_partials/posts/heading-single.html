@@ -1,6 +1,10 @@
+{{- /* A hero carrying the title already holds the h1 of the page: the heading
+       then keeps the metas alone. */ -}}
 <header class="heading" {{- partial "func/SetAnim.html" (dict "element" "heading") }}>
-  {{- with .Title }}
+  {{- if not (partial "func/HasHero.html" .) }}
+    {{- with .Title }}
     <h1>{{ partial "func/PrepareHTML.html" . }}</h1>
+    {{- end }}
   {{- end }}
   {{ partial "posts/metas.html" . }}
 </header>
